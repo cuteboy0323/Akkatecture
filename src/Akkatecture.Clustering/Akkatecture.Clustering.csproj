@@ -1,0 +1,42 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <ProjectGuid>{2F38E561-BAA0-4A5A-AE2D-7F0C6C823000}</ProjectGuid>
+    <RootNamespace>Akkatecture.Clustering</RootNamespace>
+    <AssemblyName>Akkatecture.Clustering.AL</AssemblyName>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <TargetFramework>$(NetStandardVersion)</TargetFramework>
+    <TreatWarningsAsErrors>True</TreatWarningsAsErrors>
+    <GenerateAssemblyInfo>True</GenerateAssemblyInfo>
+    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+    <PackageRequireLicenseAcceptance>True</PackageRequireLicenseAcceptance>
+    <Title>Akkatecture.Clustering</Title>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  
+  <PropertyGroup>
+    <Description>
+      clustering library for akkatecture to enable distributed scenarios
+    </Description>
+    <PackageTags>
+      akka;cqrs;es;eventsourcing;clustering;actors;microservices;actor-model
+    </PackageTags>
+  </PropertyGroup>
+
+  <PropertyGroup>
+      <NoWarn>NU5104</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Akka.Cluster.Sharding" Version="$(AkkaVersion)" />
+    <PackageReference Include="Microsoft.SourceLink.GitHub" Version="$(SourceLinkGithubVersion)" PrivateAssets="All" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Akkatecture\Akkatecture.csproj" />
+    <EmbeddedResource Include="Configuration\default.conf" />
+  </ItemGroup>
+
+</Project>
